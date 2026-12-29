@@ -642,7 +642,8 @@
       <article class="work-card"
         data-title="Экспертный ролик — строительство"
         data-desc="Экспертный вертикальный ролик для строительной ниши: цепляющий хук в начале, крупные пословные субтитры с цветовыми акцентами, перебивки на крупные планы арматуры и фоновая музыка под речь спикера."
-        data-meta="9:16 • Строительство / Reels">
+        data-meta="9:16 • Строительство / Reels"
+        data-video="недвижимость.mp4">
         <div class="work-preview">
           <video src="недвижимость.mp4" autoplay muted loop playsinline></video>
         </div>
@@ -753,6 +754,7 @@
     <div class="modal-sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle"></div>
       <div class="status-pill" id="modalMeta"></div>
+      <video id="modalVideo" controls playsinline style="display:none; width:100%; max-height:60vh; border-radius:20px; background:#000;"></video>
       <h3 id="modalTitle"></h3>
       <p id="modalDesc"></p>
       <div class="hero-actions">
@@ -813,18 +815,31 @@
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
     const modalMeta = document.getElementById('modalMeta');
+    const modalVideo = document.getElementById('modalVideo');
 
     document.querySelectorAll('.work-card').forEach(card => {
       card.addEventListener('click', () => {
         modalTitle.textContent = card.dataset.title;
         modalDesc.textContent = card.dataset.desc;
         modalMeta.textContent = card.dataset.meta;
+
+        if (card.dataset.video) {
+          modalVideo.src = card.dataset.video;
+          modalVideo.style.display = 'block';
+          modalVideo.play().catch(() => {});
+        } else {
+          modalVideo.style.display = 'none';
+          modalVideo.removeAttribute('src');
+        }
+
         backdrop.classList.add('open');
       });
     });
 
     function closeModal() {
       backdrop.classList.remove('open');
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
     }
 
     document.getElementById('modalClose').addEventListener('click', closeModal);
